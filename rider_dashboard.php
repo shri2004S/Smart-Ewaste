@@ -12,7 +12,7 @@ if(!isset($_SESSION['rider_id'])){
 
 <h2>Welcome <?php echo $_SESSION['rider_name']; ?> 👋</h2>
 
-<a href="rider_share_location.html">Start Live Location Sharing</a>
+<a href="rider_share_location.php">Start Live Location Sharing</a>
 <br><br>
 <a href="logout.php">Logout</a>
 

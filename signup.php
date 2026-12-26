@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $confirm_password = $_POST['confirm_password'];
     $full_name = trim($_POST['full_name']);
     $phone = trim($_POST['phone']);
-    
+
     // Validation
     if (empty($username) || empty($email) || empty($password) || empty($full_name)) {
         $error = "All fields except phone are required!";
@@ -28,18 +28,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
         $result = $stmt->get_result();
-        
+
         if ($result->num_rows > 0) {
             $error = "Username or email already exists!";
         } else {
             // Hash password
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            
+
             // Insert user
             $insert_sql = "INSERT INTO users (username, email, password, full_name, phone) VALUES (?, ?, ?, ?, ?)";
             $stmt = $conn->prepare($insert_sql);
             $stmt->bind_param("sssss", $username, $email, $hashed_password, $full_name, $phone);
-            
+
             if ($stmt->execute()) {
                 $success = "Registration successful! Redirecting to login...";
                 header("refresh:2;url=login.php");
@@ -51,295 +51,142 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - E-waste Management</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: #f0f2f5;
-            padding: 40px 20px;
-        }
-        
-        .signup-container {
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 50px;
-            width: 100%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 60px;
-        }
-        
-        .signup-form {
-            flex: 1;
-            max-width: 500px;
-        }
-        
-        .signup-title {
-            color: #6b7fd7;
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-        
-        .signup-heading {
-            font-size: 32px;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 15px;
-        }
-        
-        .signup-subtitle {
-            color: #666;
-            font-size: 14px;
-            margin-bottom: 30px;
-        }
-        
-        .signup-subtitle a {
-            color: #6b7fd7;
-            text-decoration: none;
-            font-weight: 500;
-        }
-        
-        .signup-subtitle a:hover {
-            text-decoration: underline;
-        }
-        
-        .alert {
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            font-size: 14px;
-        }
-        
-        .alert-error {
-            background: #fee;
-            color: #c33;
-            border-left: 4px solid #c33;
-        }
-        
-        .alert-success {
-            background: #efe;
-            color: #3c3;
-            border-left: 4px solid #3c3;
-        }
-        
-        .input-group {
-            margin-bottom: 20px;
-        }
-        
-        .input-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-        
-        .input-group label {
-            display: block;
-            color: #333;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-        
-        .input-group input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #333;
-            transition: all 0.3s;
-            outline: none;
-        }
-        
-        .input-group input:focus {
-            border-color: #6b7fd7;
-            box-shadow: 0 0 0 3px rgba(107, 127, 215, 0.1);
-        }
-        
-        .input-group input::placeholder {
-            color: #999;
-        }
-        
-        .signup-btn {
-            width: 100%;
-            padding: 14px;
-            background: #6b7fd7;
-            color: #fff;
-            border: none;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin-top: 10px;
-        }
-        
-        .signup-btn:hover {
-            background: #5a6ec7;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(107, 127, 215, 0.3);
-        }
-        
-        .signup-btn:active {
-            transform: translateY(0);
-        }
-        
-        .signup-illustration {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .icon-box {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 180px;
-            height: 180px;
-            background: #f8f9fc;
-            border-radius: 50%;
-            border: 3px solid #6b7fd7;
-            margin-bottom: 20px;
-            position: relative;
-        }
-        
-        .signup-icon {
-            font-size: 80px;
-            color: #2c3e7f;
-        }
-        
-        .illustration-text {
-            font-size: 42px;
-            font-weight: 700;
-            color: #2c3e7f;
-            letter-spacing: 2px;
-        }
-        
-        @media (max-width: 900px) {
-            .signup-container {
-                flex-direction: column;
-                padding: 40px 30px;
-            }
-            
-            .signup-illustration {
-                order: -1;
-            }
-            
-            .icon-box {
-                width: 150px;
-                height: 150px;
-            }
-            
-            .signup-icon {
-                font-size: 60px;
-            }
-            
-            .illustration-text {
-                font-size: 36px;
-            }
-            
-            .input-row {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-        }
-    </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - GreenCycle</title>
+    <link rel="stylesheet" href="society-ui.css" />
+    <script src="society-ui.js" defer></script>
 </head>
-<body>
-    <div class="signup-container">
-        <div class="signup-form">
-            <div class="signup-title">E-waste Management System</div>
-            <h1 class="signup-heading">CREATE ACCOUNT</h1>
-            <p class="signup-subtitle">Already have an account? <a href="login.php">Sign in</a></p>
-            
-            <?php if ($error): ?>
-                <div class="alert alert-error"><?php echo htmlspecialchars($error); ?></div>
-            <?php endif; ?>
-            
-            <?php if ($success): ?>
-                <div class="alert alert-success"><?php echo htmlspecialchars($success); ?></div>
-            <?php endif; ?>
-            
-            <form method="POST" action="">
-                <div class="input-group">
-                    <label for="full_name">Full Name</label>
-                    <input type="text" id="full_name" name="full_name" 
-                           placeholder="Enter your full name"
-                           value="<?php echo isset($_POST['full_name']) ? htmlspecialchars($_POST['full_name']) : ''; ?>" 
-                           required autofocus>
-                </div>
-                
-                <div class="input-row">
-                    <div class="input-group">
-                        <label for="username">Username</label>
-                        <input type="text" id="username" name="username" 
-                               placeholder="Choose a username"
-                               value="<?php echo isset($_POST['username']) ? htmlspecialchars($_POST['username']) : ''; ?>" 
-                               required>
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="phone">Phone Number</label>
-                        <input type="tel" id="phone" name="phone" 
-                               placeholder="Enter phone number"
-                               value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : ''; ?>">
-                    </div>
-                </div>
-                
-                <div class="input-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" 
-                           placeholder="Enter your email"
-                           value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>" 
-                           required>
-                </div>
-                
-                <div class="input-row">
-                    <div class="input-group">
-                        <label for="password">Password</label>
-                        <input type="password" id="password" name="password" 
-                               placeholder="••••••••" required>
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="confirm_password">Confirm Password</label>
-                        <input type="password" id="confirm_password" name="confirm_password" 
-                               placeholder="••••••••" required>
-                    </div>
-                </div>
-                
-                <button type="submit" class="signup-btn">Sign Up</button>
-            </form>
+<body class="gc-body">
+
+    <header class="gc-header">
+        <div class="gc-container gc-header-inner">
+            <a href="indexx.php" class="gc-brand" aria-label="GreenCycle Home">
+                <span class="gc-brand-icon" aria-hidden="true">♻</span>
+                <span class="gc-brand-text">
+                    GreenCycle
+                    <small>Society E-Waste Care</small>
+                </span>
+            </a>
+
+            <nav class="gc-nav-desktop" aria-label="Primary navigation">
+                <a href="indexx.php" class="gc-nav-link">Home</a>
+                <a href="pricing.php" class="gc-nav-link">Rates</a>
+                <a href="track_rider_map.php" class="gc-nav-link">Track Rider</a>
+                <a href="contact.php" class="gc-nav-link">Helpdesk</a>
+                <a href="login.php" class="gc-nav-link active">Login</a>
+                <a href="pickup.php" class="gc-nav-cta">Book Pickup</a>
+            </nav>
+
+            <button type="button" class="gc-burger" data-gc-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
         </div>
-        
-        <div class="signup-illustration">
-            <div class="icon-box">
-                <div class="signup-icon">✍️</div>
+
+        <div class="gc-drawer" data-gc-drawer>
+            <div class="gc-drawer-links">
+                <a href="indexx.php" class="gc-drawer-link">🏠 Home</a>
+                <a href="pickup.php" class="gc-drawer-link cta">🚛 Book Doorstep Pickup</a>
+                <a href="track_rider_map.php" class="gc-drawer-link">📍 Track Live Rider</a>
+                <a href="pricing.php" class="gc-drawer-link">₹ Check Item Rates</a>
+                <a href="contact.php" class="gc-drawer-link">☎ Society Helpdesk</a>
+                <a href="login.php" class="gc-drawer-link">🔑 Sign In</a>
             </div>
-            <div class="illustration-text">SIGN UP</div>
         </div>
-    </div>
+    </header>
+
+    <main class="gc-auth-wrap">
+        <div class="gc-auth-card wide">
+            <div class="gc-auth-head">
+                <div class="gc-auth-icon" aria-hidden="true">♻</div>
+                <h1>Create Account</h1>
+                <p>Join your society's e-waste recycling portal.</p>
+            </div>
+
+            <div class="gc-auth-switch" aria-label="Switch between sign in and sign up">
+                <a href="login.php">Sign In</a>
+                <a href="signup.php" class="active">Create Account</a>
+            </div>
+
+            <?php if ($error): ?>
+                <div class="gc-alert gc-alert-error"><?php echo htmlspecialchars($error); ?></div>
+            <?php endif; ?>
+
+            <?php if ($success): ?>
+                <div class="gc-alert gc-alert-success"><?php echo htmlspecialchars($success); ?></div>
+            <?php endif; ?>
+
+            <form method="POST" action="">
+                <div class="gc-field">
+                    <label for="full_name">Full Name *</label>
+                    <input class="gc-input" type="text" id="full_name" name="full_name"
+                           placeholder="Enter your full name"
+                           value="<?php echo isset($_POST['full_name']) ? htmlspecialchars($_POST['full_name']) : ''; ?>"
+                           required autofocus />
+                </div>
+
+                <div class="gc-form-row cols-2">
+                    <div class="gc-field">
+                        <label for="username">Username *</label>
+                        <input class="gc-input" type="text" id="username" name="username"
+                               placeholder="Choose a username"
+                               value="<?php echo isset($_POST['username']) ? htmlspecialchars($_POST['username']) : ''; ?>"
+                               required />
+                    </div>
+
+                    <div class="gc-field">
+                        <label for="phone">Phone Number</label>
+                        <input class="gc-input" type="tel" id="phone" name="phone"
+                               placeholder="Enter phone number"
+                               value="<?php echo isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : ''; ?>" />
+                    </div>
+                </div>
+
+                <div class="gc-field">
+                    <label for="email">Email *</label>
+                    <input class="gc-input" type="email" id="email" name="email"
+                           placeholder="Enter your email"
+                           value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>"
+                           required />
+                </div>
+
+                <div class="gc-form-row cols-2">
+                    <div class="gc-field">
+                        <label for="password">Password *</label>
+                        <input class="gc-input" type="password" id="password" name="password"
+                               placeholder="••••••••" required />
+                    </div>
+
+                    <div class="gc-field">
+                        <label for="confirm_password">Confirm Password *</label>
+                        <input class="gc-input" type="password" id="confirm_password" name="confirm_password"
+                               placeholder="••••••••" required />
+                    </div>
+                </div>
+
+                <button type="submit" class="gc-btn gc-btn-primary gc-btn-block" style="margin-top:6px;">Sign Up</button>
+            </form>
+
+            <p class="gc-auth-foot">Already have an account? <a href="login.php">Sign in</a></p>
+            <p class="gc-auth-foot" style="margin-top:8px;"><a href="indexx.php">← Back to Home</a></p>
+        </div>
+    </main>
+
+    <footer class="gc-footer">
+        <div class="gc-container gc-footer-inner">
+            <span>♻ <strong>GreenCycle</strong> E-Waste Management · Nagpur Society Desk</span>
+            <span>Mon–Fri: 9 AM–6 PM · Sat: 9 AM–2 PM · <a href="tel:+919322741210">+91 9322741210</a></span>
+        </div>
+    </footer>
+
+    <nav class="gc-bottom-nav" aria-label="Mobile quick navigation">
+        <a href="indexx.php" class="gc-bottom-link"><span class="gc-b-icon">🏠</span>Home</a>
+        <a href="pricing.php" class="gc-bottom-link"><span class="gc-b-icon">₹</span>Rates</a>
+        <a href="pickup.php" class="gc-bottom-link book"><span class="gc-b-icon">🚛</span>Book</a>
+        <a href="track_rider_map.php" class="gc-bottom-link"><span class="gc-b-icon">📍</span>Track</a>
+        <a href="contact.php" class="gc-bottom-link"><span class="gc-b-icon">☎</span>Help</a>
+    </nav>
+
 </body>
 </html>
