@@ -1,574 +1,265 @@
 <?php
 require_once 'cofig.php';
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description"
-        content="GreenCycle E-Waste Management - Responsible electronic waste disposal and recycling services." />
-    <meta name="keywords"
-        content="e-waste recycling, electronic waste disposal, secure data destruction, eco-friendly e-waste management, electronics recycling services" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GreenCycle E-Waste Management - Easy doorstep electronic waste pickup and responsible recycling for local housing societies in Nagpur." />
+    <meta name="keywords" content="e-waste recycling, society e-waste pickup, Nagpur recycling, secure data destruction, GreenCycle" />
     <meta name="author" content="GreenCycle" />
-    <title>GreenCycle E-Waste Management</title>
-
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        crossorigin="anonymous" />
-
-    <style>
-        /* Reset and base */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            background-color: #f0f7f4;
-            color: #333;
-            scroll-behavior: smooth;
-        }
-
-        a {
-            color: #2e7d32;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* Header */
-        header {
-            position: sticky;
-            top: 0;
-            background-color: #2e7d32;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        header .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            letter-spacing: 2px;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-        }
-
-        nav ul li {
-            font-weight: 600;
-        }
-
-        nav ul li a {
-            color: white;
-            font-size: 1rem;
-            transition: color 0.3s ease;
-        }
-
-        nav ul li a:hover {
-            color: #a5d6a7;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: url('https://images.unsplash.com/photo-1581093588401-0a3a7a3a7a3a?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
-            height: 90vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px;
-            position: relative;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-color: rgba(46, 125, 50, 0.7);
-            z-index: 0;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 700px;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            font-weight: 900;
-            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 30px;
-            font-weight: 500;
-            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero .btn-group {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            background-color: #a5d6a7;
-            color: #2e7d32;
-            padding: 15px 30px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn:hover {
-            background-color: #81c784;
-            color: #1b5e20;
-        }
-
-        /* Main container */
-        main {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px 60px;
-        }
-
-        /* Section Titles */
-        section h2 {
-            color: #2e7d32;
-            font-size: 2.2rem;
-            margin-bottom: 20px;
-            border-bottom: 3px solid #a5d6a7;
-            padding-bottom: 8px;
-            font-weight: 800;
-        }
-
-        /* Services */
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 60px;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .service-card i {
-            font-size: 3rem;
-            color: #2e7d32;
-            margin-bottom: 15px;
-        }
-
-        .service-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .service-card p {
-            font-size: 1rem;
-            color: #555;
-        }
-
-        /* Educational Resources */
-        .education article {
-            background: white;
-            border-radius: 12px;
-            padding: 20px 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .education article h3 {
-            color: #2e7d32;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .education article p,
-        .education article ol,
-        .education article ul {
-            font-size: 1rem;
-            color: #444;
-            line-height: 1.5;
-        }
-
-        .education article ol {
-            padding-left: 20px;
-            margin-bottom: 10px;
-        }
-
-        .education article ul {
-            padding-left: 20px;
-            margin-bottom: 10px;
-        }
-
-        /* FAQs */
-        .faqs dl {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-        }
-
-        .faqs dt {
-            font-weight: 700;
-            margin-top: 15px;
-            cursor: pointer;
-            position: relative;
-            padding-right: 20px;
-            color: #2e7d32;
-        }
-
-        .faqs dt::after {
-            content: '\f107';
-            /* FontAwesome chevron down */
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            right: 0;
-            top: 0;
-            font-size: 1rem;
-            transition: transform 0.3s ease;
-        }
-
-        .faqs dd {
-            margin-left: 15px;
-            margin-bottom: 15px;
-            display: none;
-            color: #555;
-            font-size: 1rem;
-            line-height: 1.4;
-        }
-
-        .faqs dt.active::after {
-            transform: rotate(180deg);
-        }
-
-        .faqs dt.active+dd {
-            display: block;
-        }
-
-        /* Call to Action */
-        .call-to-action {
-            background-color: #2e7d32;
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-            border-radius: 12px;
-            margin-bottom: 60px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-        }
-
-        .call-to-action h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            font-weight: 900;
-        }
-
-        .call-to-action p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            font-weight: 600;
-        }
-
-        .call-to-action .btn {
-            background-color: #a5d6a7;
-            color: #2e7d32;
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            border-radius: 30px;
-            font-weight: 700;
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
-            transition: background-color 0.3s ease;
-        }
-
-        .call-to-action .btn:hover {
-            background-color: #81c784;
-            color: #1b5e20;
-        }
-
-        /* Contact */
-        .contact {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 60px;
-        }
-
-        .contact-info {
-            background: white;
-            border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        .contact-info h3 {
-            color: #2e7d32;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .contact-info ul {
-            list-style: none;
-            font-size: 1rem;
-            color: #444;
-        }
-
-        .contact-info ul li {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .contact-info ul li i {
-            color: #2e7d32;
-            font-size: 1.3rem;
-            min-width: 25px;
-            text-align: center;
-        }
-
-        form.contact-form {
-            background: white;
-            border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-
-        form.contact-form h3 {
-            color: #2e7d32;
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        form.contact-form label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: #333;
-        }
-
-        form.contact-form input,
-        form.contact-form textarea {
-            width: 100%;
-            padding: 10px 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 1rem;
-            resize: vertical;
-            transition: border-color 0.3s ease;
-        }
-
-        form.contact-form input:focus,
-        form.contact-form textarea:focus {
-            border-color: #2e7d32;
-            outline: none;
-        }
-
-        form.contact-form button {
-            background-color: #2e7d32;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: 700;
-            transition: background-color 0.3s ease;
-            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        form.contact-form button:hover {
-            background-color: #1b5e20;
-        }
-
-        /* Sustainability */
-        .sustainability {
-            background: white;
-            border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            margin-bottom: 60px;
-        }
-
-        .sustainability ul {
-            list-style: disc inside;
-            color: #444;
-            font-size: 1rem;
-            line-height: 1.5;
-            margin-top: 15px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px 10px;
-            background-color: #2e7d32;
-            color: white;
-            font-size: 0.9rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .contact {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-        }
-    </style>
+    <title>GreenCycle — Society E-Waste Care</title>
+    <link rel="stylesheet" href="society-ui.css" />
+    <script src="society-ui.js" defer></script>
 </head>
+<body class="gc-body">
 
-<body>
+    <header class="gc-header">
+        <div class="gc-container gc-header-inner">
+            <a href="indexx.php" class="gc-brand" aria-label="GreenCycle Home">
+                <span class="gc-brand-icon" aria-hidden="true">♻</span>
+                <span class="gc-brand-text">
+                    GreenCycle
+                    <small>Society E-Waste Care</small>
+                </span>
+            </a>
 
-    <header>
-        <div class="logo" aria-label="GreenCycle Logo">GreenCycle</div>
-        <nav aria-label="Primary navigation">
-            <ul>
-                <li><a href="indexx.php">Services</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="pricing.php">Pricing</a></li>
-                <li><a href="contact.php" target="_parent">Contact</a></li>
-                <li><a href="track_rider_map.php">Track</a></li>
-            </ul>
-        </nav>
-    </header>
+            <nav class="gc-nav-desktop" aria-label="Primary navigation">
+                <a href="indexx.php" class="gc-nav-link active">Home</a>
+                <a href="pricing.php" class="gc-nav-link">Rates</a>
+                <a href="track_rider_map.php" class="gc-nav-link">Track Rider</a>
+                <a href="contact.php" class="gc-nav-link">Helpdesk</a>
+                <a href="login.php" class="gc-nav-link">Login</a>
+                <a href="pickup.php" class="gc-nav-cta">Book Pickup</a>
+            </nav>
 
-    <section class="hero" role="banner" aria-label="Hero section with call to action">
-        <div class="hero-content">
-            <h1>Responsible E-Waste Management for a Greener Future</h1>
-            <p>Protect the environment by recycling your electronic waste safely and securely with GreenCycle.</p>
-            <div class="btn-group">
-                <a href="pickup.php" class="btn" aria-label="Schedule a pickup">
-                    <i class="fas fa-truck"></i> Schedule a Pickup
-                </a>
-                <a href="#services" class="btn" aria-label="Explore our services">
-                    <i class="fas fa-recycle"></i> Our Services
-                </a>
+            <button type="button" class="gc-burger" data-gc-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+        </div>
+
+        <div class="gc-drawer" data-gc-drawer>
+            <div class="gc-drawer-links">
+                <a href="indexx.php" class="gc-drawer-link">🏠 Home</a>
+                <a href="pickup.php" class="gc-drawer-link cta">🚛 Book Doorstep Pickup</a>
+                <a href="track_rider_map.php" class="gc-drawer-link">📍 Track Live Rider</a>
+                <a href="pricing.php" class="gc-drawer-link">₹ Check Item Rates</a>
+                <a href="contact.php" class="gc-drawer-link">☎ Society Helpdesk</a>
+                <a href="login.php" class="gc-drawer-link">🔑 Resident Login / Sign Up</a>
             </div>
         </div>
-    </section>
+    </header>
 
-    <main>
+    <main class="gc-main">
+        <!-- Hero -->
+        <section class="gc-hero" aria-label="Welcome to GreenCycle">
+            <div class="gc-container gc-hero-grid">
+                <div>
+                    <span class="gc-eyebrow">🏘 Trusted by Local Housing Societies · Nagpur</span>
+                    <h1>Easy Doorstep E-Waste Pickup for Your Society</h1>
+                    <p>Recycle or sell old smartphones, laptops, TVs, and home appliances safely right from your flat—with verified society riders, fair rates, and live arrival tracking.</p>
+                    <div class="gc-btn-group stack-mobile">
+                        <a href="pickup.php" class="gc-btn gc-btn-amber" aria-label="Schedule a pickup">🚛 Schedule a Pickup</a>
+                        <a href="track_rider_map.php" class="gc-btn gc-btn-ghost" aria-label="Track live rider location">📍 Track Live Rider</a>
+                    </div>
+                </div>
 
-        <section id="services" aria-labelledby="services-title">
-            <h2 id="services-title">Our Services</h2>
-            <div class="services">
-                <article class="service-card" aria-label="E-Waste Collection service">
-                    <i class="fas fa-truck"></i>
-                    <h3>E-Waste Collection</h3>
-                    <p>Convenient pickup services for residential and commercial clients, ensuring safe handling from
-                        doorstep to recycling facility.</p>
-                </article>
-                <article class="service-card" aria-label="Certified Recycling service">
-                    <i class="fas fa-recycle"></i>
-                    <h3>Certified Recycling</h3>
-                    <p>Environmentally sound recycling processes recovering valuable materials while preventing
-                        hazardous substances from polluting.</p>
-                </article>
-                <article class="service-card" aria-label="Data Destruction service">
-                    <i class="fas fa-shield-alt"></i>
-                    <h3>Data Destruction</h3>
-                    <p>Secure data wiping and physical destruction services to protect your privacy and comply with
-                        regulations.</p>
-                </article>
-                <article class="service-card" aria-label="Device Refurbishment service">
-                    <i class="fas fa-tools"></i>
-                    <h3>Device Refurbishment</h3>
-                    <p>Extending the life of electronics by refurbishing functional devices for resale or donation,
-                        reducing waste.</p>
-                </article>
-                <article class="service-card" aria-label="Corporate Solutions service">
-                    <i class="fas fa-building"></i>
-                    <h3>Corporate Solutions</h3>
-                    <p>Customized e-waste programs for businesses including asset tracking, reporting, and compliance
-                        support.</p>
-                </article>
+                <aside class="gc-snapshot" aria-label="Society pickup snapshot">
+                    <div class="gc-snapshot-top">
+                        <span>Society Pickup Snapshot</span>
+                        <span class="gc-live-pill" style="padding:3px 9px;font-size:0.7rem;">
+                            <span class="gc-live-dot"></span> Active
+                        </span>
+                    </div>
+                    <div class="gc-snapshot-grid">
+                        <div class="gc-snap-item">
+                            <span>Next Slot</span>
+                            <strong>9 AM – 12 PM</strong>
+                        </div>
+                        <div class="gc-snap-item">
+                            <span>Pickup Fee</span>
+                            <strong>Free Doorstep</strong>
+                        </div>
+                        <div class="gc-snap-item">
+                            <span>Laptop Value</span>
+                            <strong>Up to ₹2,500</strong>
+                        </div>
+                        <div class="gc-snap-item">
+                            <span>Helpdesk</span>
+                            <strong>Mon – Sat</strong>
+                        </div>
+                    </div>
+                    <p class="gc-snapshot-note">Serving apartment wings, gated communities, and senior residents across Nagpur.</p>
+                </aside>
             </div>
         </section>
 
-        <section id="education" aria-labelledby="education-title">
-            <h2 id="education-title">Educational Resources</h2>
-            <div class="education">
-                <article>
-                    <h3>What is E-Waste?</h3>
-                    <p>Electronic waste, or e-waste, includes discarded electronic devices such as smartphones,
-                        computers, televisions, and household appliances. These items often contain hazardous materials
-                        but also valuable metals and components that can be recovered through recycling.</p>
-                </article>
-                <article>
-                    <h3>The Recycling Process for Electronics</h3>
-                    <p>Our recycling process involves:</p>
-                    <ol>
-                        <li><strong>Collection and Sorting:</strong> Devices are collected and sorted by type.</li>
-                        <li><strong>Dismantling:</strong> Components are separated manually or mechanically.</li>
-                        <li><strong>Material Recovery:</strong> Metals, plastics, and glass are extracted and sent to
-                            manufacturers for reuse.</li>
-                        <li><strong>Safe Disposal:</strong> Non-recyclable hazardous materials are disposed of following
-                            environmental regulations.</li>
-                    </ol>
-                </article>
-                <article>
-                    <h3>How You Can Reduce E-Waste</h3>
-                    <ul>
-                        <li>Donate or sell working electronics instead of discarding them.</li>
-                        <li>Choose products designed for longevity and easy repair.</li>
-                        <li>Participate in local e-waste collection drives.</li>
-                        <li>Properly recycle devices at certified facilities like GreenCycle.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
+        <div class="gc-container">
+            <!-- 4 Quick Action Cards -->
+            <section class="gc-quick-grid" aria-label="Quick actions">
+                <a href="pickup.php" class="gc-quick-card">
+                    <div class="gc-qicon green" aria-hidden="true">🚛</div>
+                    <h3>Book Pickup</h3>
+                    <p>Choose flat date &amp; time slot</p>
+                </a>
+                <a href="pricing.php" class="gc-quick-card">
+                    <div class="gc-qicon amber" aria-hidden="true"><strong>₹</strong></div>
+                    <h3>Check Rates</h3>
+                    <p>Upfront item price estimates</p>
+                </a>
+                <a href="track_rider_map.php" class="gc-quick-card">
+                    <div class="gc-qicon blue" aria-hidden="true">📍</div>
+                    <h3>Track Rider</h3>
+                    <p>Live map updates every 4s</p>
+                </a>
+                <a href="contact.php" class="gc-quick-card">
+                    <div class="gc-qicon mint" aria-hidden="true">☎</div>
+                    <h3>Helpdesk</h3>
+                    <p>Call or message our team</p>
+                </a>
+            </section>
 
-        <section
+            <!-- Upfront Rates -->
+            <section class="gc-section" id="rates" aria-labelledby="rates-title">
+                <div class="gc-section-head">
+                    <div>
+                        <h2 id="rates-title">Estimated Society Pickup Rates</h2>
+                        <p>Quick reference before you book a doorstep collection.</p>
+                    </div>
+                    <a href="pricing.php" class="gc-btn gc-btn-soft" style="min-height:40px;padding:8px 16px;font-size:0.84rem;">See full list →</a>
+                </div>
+                <div class="gc-rates-grid">
+                    <div class="gc-rate-card">
+                        <div><strong>📱 Smartphones &amp; Tablets</strong><small>Working or damaged handsets</small></div>
+                        <span class="gc-price-badge">₹1,200</span>
+                    </div>
+                    <div class="gc-rate-card">
+                        <div><strong>💻 Laptops &amp; Computers</strong><small>Laptops, desktops &amp; CPUs</small></div>
+                        <span class="gc-price-badge">₹2,500</span>
+                    </div>
+                    <div class="gc-rate-card">
+                        <div><strong>📺 TVs &amp; Monitors</strong><small>LED, LCD &amp; CRT units</small></div>
+                        <span class="gc-price-badge">₹1,800</span>
+                    </div>
+                    <div class="gc-rate-card">
+                        <div><strong>🧺 Small Appliances</strong><small>Microwave, mixer, iron</small></div>
+                        <span class="gc-price-badge">₹700</span>
+                    </div>
+                    <div class="gc-rate-card">
+                        <div><strong>🔌 Cables &amp; Chargers</strong><small>Adapters &amp; accessories</small></div>
+                        <span class="gc-price-badge">₹150</span>
+                    </div>
+                    <div class="gc-rate-card">
+                        <div><strong>📦 Other Electronics</strong><small>Routers, speakers &amp; misc</small></div>
+                        <span class="gc-price-badge">₹300</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3 Simple Steps -->
+            <section class="gc-section" aria-labelledby="steps-title">
+                <div class="gc-section-head">
+                    <div>
+                        <h2 id="steps-title">How Society Pickup Works</h2>
+                        <p>Simple 3-step doorstep recycling made for every resident.</p>
+                    </div>
+                </div>
+                <div class="gc-steps-grid">
+                    <article class="gc-step-card">
+                        <span class="gc-step-num">1</span>
+                        <h3>Book Your Flat Slot</h3>
+                        <p>Share your flat/wing, e-waste type, and pick morning (9–12), afternoon (12–3), or evening (3–6).</p>
+                    </article>
+                    <article class="gc-step-card amber">
+                        <span class="gc-step-num">2</span>
+                        <h3>Track Our Rider Live</h3>
+                        <p>Watch our verified pickup rider approach your society gate on the real-time tracking map.</p>
+                    </article>
+                    <article class="gc-step-card leaf">
+                        <span class="gc-step-num">3</span>
+                        <h3>Safe Pickup &amp; Bill</h3>
+                        <p>Items are collected safely at your door, recycled responsibly, and confirmed with a bill.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Services & Helpdesk -->
+            <section class="gc-section" id="services" aria-labelledby="services-title">
+                <div class="gc-two-col">
+                    <div class="gc-card">
+                        <h2 id="services-title" style="font-size:1.2rem;font-weight:800;color:var(--gc-green);margin-bottom:14px;">Our Services</h2>
+                        <ul class="gc-list">
+                            <li><span aria-hidden="true">🚛</span><span><strong>E-Waste Collection:</strong> Convenient doorstep pickup for flats, wings, and societies.</span></li>
+                            <li><span aria-hidden="true">♻</span><span><strong>Certified Recycling:</strong> Valuable metals recovered safely while hazardous parts are isolated.</span></li>
+                            <li><span aria-hidden="true">🛡</span><span><strong>Data Destruction:</strong> Secure wiping and destruction to protect your privacy.</span></li>
+                            <li><span aria-hidden="true">🔧</span><span><strong>Device Refurbishment:</strong> Extending the life of working devices through reuse.</span></li>
+                            <li><span aria-hidden="true">🏢</span><span><strong>Bulk Society Drives:</strong> Weekend e-waste collection programs for housing committees.</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="gc-help-callout">
+                        <div>
+                            <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;">Need Help Booking Over Phone?</h2>
+                            <p style="font-size:0.9rem;color:#345441;">Senior residents and first-time users can call our Nagpur society helpdesk directly—we'll happily schedule your pickup for you.</p>
+                            <p style="font-size:0.84rem;color:#345441;margin-top:10px;"><strong>Hours:</strong> Mon–Fri: 9 AM–6 PM · Sat: 9 AM–2 PM</p>
+                        </div>
+                        <div class="gc-btn-group stack-mobile">
+                            <a href="tel:+919322741210" class="gc-btn gc-btn-primary">📞 Call +91 9322741210</a>
+                            <a href="contact.php" class="gc-btn gc-btn-outline">Open Helpdesk</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="gc-section" id="education" aria-labelledby="education-title" style="padding-bottom:44px;">
+                <div class="gc-section-head">
+                    <div>
+                        <h2 id="education-title">Educational Resources</h2>
+                        <p>Simple tips to help your society recycle electronics responsibly.</p>
+                    </div>
+                </div>
+                <div class="gc-edu-grid">
+                    <article class="gc-card gc-edu-card">
+                        <h3>What is E-Waste?</h3>
+                        <p>Electronic waste includes discarded smartphones, computers, TVs, and household appliances. These items contain hazardous substances along with valuable metals that can be recovered through proper recycling.</p>
+                    </article>
+                    <article class="gc-card gc-edu-card">
+                        <h3>Our Recycling Process</h3>
+                        <ol>
+                            <li><strong>Collection &amp; Sorting:</strong> Picked up and sorted by device type.</li>
+                            <li><strong>Dismantling:</strong> Components separated safely.</li>
+                            <li><strong>Material Recovery:</strong> Metals, plastics, and glass recovered.</li>
+                            <li><strong>Safe Disposal:</strong> Hazardous parts handled per regulations.</li>
+                        </ol>
+                    </article>
+                    <article class="gc-card gc-edu-card">
+                        <h3>How You Can Reduce E-Waste</h3>
+                        <ul>
+                            <li>Donate or sell working electronics instead of discarding them.</li>
+                            <li>Choose long-lasting, repairable devices.</li>
+                            <li>Join local society e-waste collection drives.</li>
+                            <li>Recycle old devices through certified services like GreenCycle.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="gc-footer">
+        <div class="gc-container gc-footer-inner">
+            <span>♻ <strong>GreenCycle</strong> E-Waste Management · Nagpur Society Desk</span>
+            <span>Mon–Fri: 9 AM–6 PM · Sat: 9 AM–2 PM · <a href="tel:+919322741210">+91 9322741210</a></span>
+        </div>
+    </footer>
+
+    <nav class="gc-bottom-nav" aria-label="Mobile quick navigation">
+        <a href="indexx.php" class="gc-bottom-link active"><span class="gc-b-icon">🏠</span>Home</a>
+        <a href="pricing.php" class="gc-bottom-link"><span class="gc-b-icon">₹</span>Rates</a>
+        <a href="pickup.php" class="gc-bottom-link book"><span class="gc-b-icon">🚛</span>Book</a>
+        <a href="track_rider_map.php" class="gc-bottom-link"><span class="gc-b-icon">📍</span>Track</a>
+        <a href="contact.php" class="gc-bottom-link"><span class="gc-b-icon">☎</span>Help</a>
+    </nav>
+
+</body>
+</html>

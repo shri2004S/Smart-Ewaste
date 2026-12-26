@@ -1,144 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Item Pricing</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #e8f5e4;
-            margin: 0;
-            padding: 0;
-        }
-
-        .box {
-            width: 550px;
-            margin: 60px auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            border: 2px solid #3a7a33;
-            box-shadow: 0 5px 15px rgba(0, 80, 20, 0.2);
-            animation: fade 0.8s ease-in-out;
-        }
-
-        @keyframes fade {
-            from {opacity: 0; transform: translateY(20px);}
-            to {opacity: 1; transform: translateY(0);}
-        }
-
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            background: #3a7a33;
-            padding: 14px;
-            color: white;
-            border-radius: 8px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 8px;
-        }
-
-        th {
-            text-align: left;
-            padding: 12px;
-            background: #cceac5;
-            font-size: 15px;
-            border-radius: 6px;
-        }
-
-        td {
-            background: #f7fff5;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        tr:hover td {
-            background: #d8f5cd;
-            transition: 0.3s;
-        }
-
-        .note {
-            margin-top: 10px;
-            text-align: center;
-            font-size: 14px;
-            color: #355b2f;
-            font-weight: bold;
-        }
-
-        .btn-back {
-            display: block;
-            width: 100%;
-            text-align: center;
-            margin-top: 20px;
-            background: #3a7a33;
-            color: white;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 16px;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .btn-back:hover {
-            background: #285723;
-        }
-    </style>
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item Pricing - GreenCycle</title>
+    <link rel="stylesheet" href="society-ui.css" />
+    <script src="society-ui.js" defer></script>
 </head>
-<body>
+<body class="gc-body">
 
-<div class="box">
-    <h2>📦 Item Pricing</h2>
+    <header class="gc-header">
+        <div class="gc-container gc-header-inner">
+            <a href="indexx.php" class="gc-brand" aria-label="GreenCycle Home">
+                <span class="gc-brand-icon" aria-hidden="true">♻</span>
+                <span class="gc-brand-text">
+                    GreenCycle
+                    <small>Society E-Waste Care</small>
+                </span>
+            </a>
 
-    <table>
-        <tr>
-            <th>Item Type</th>
-            <th>Price (₹)</th>
-        </tr>
+            <nav class="gc-nav-desktop" aria-label="Primary navigation">
+                <a href="indexx.php" class="gc-nav-link">Home</a>
+                <a href="pricing.php" class="gc-nav-link active">Rates</a>
+                <a href="track_rider_map.php" class="gc-nav-link">Track Rider</a>
+                <a href="contact.php" class="gc-nav-link">Helpdesk</a>
+                <a href="login.php" class="gc-nav-link">Login</a>
+                <a href="pickup.php" class="gc-nav-cta">Book Pickup</a>
+            </nav>
 
-        <tr>
-            <td>Smartphones & Tablets</td>
-            <td>₹ 1200</td>
-        </tr>
+            <button type="button" class="gc-burger" data-gc-menu-toggle aria-expanded="false" aria-label="Toggle navigation menu">☰</button>
+        </div>
 
-        <tr>
-            <td>Laptops & Computers</td>
-            <td>₹ 2500</td>
-        </tr>
+        <div class="gc-drawer" data-gc-drawer>
+            <div class="gc-drawer-links">
+                <a href="indexx.php" class="gc-drawer-link">🏠 Home</a>
+                <a href="pickup.php" class="gc-drawer-link cta">🚛 Book Doorstep Pickup</a>
+                <a href="track_rider_map.php" class="gc-drawer-link">📍 Track Live Rider</a>
+                <a href="pricing.php" class="gc-drawer-link">₹ Check Item Rates</a>
+                <a href="contact.php" class="gc-drawer-link">☎ Society Helpdesk</a>
+                <a href="login.php" class="gc-drawer-link">🔑 Resident Login / Sign Up</a>
+            </div>
+        </div>
+    </header>
 
-        <tr>
-            <td>TVs & Monitors</td>
-            <td>₹ 1800</td>
-        </tr>
+    <main class="gc-main">
+        <section class="gc-page-banner center">
+            <div class="gc-container">
+                <h1>📦 Society E-Waste Item Rates</h1>
+                <p>Transparent estimated prices before you schedule your doorstep pickup.</p>
+            </div>
+        </section>
 
-        <tr>
-            <td>Small Appliances (Microwave, etc.)</td>
-            <td>₹ 700</td>
-        </tr>
+        <section class="gc-container" style="padding-top:28px;padding-bottom:44px;">
+            <div class="gc-price-list-card">
+                <div class="gc-price-row">
+                    <div>
+                        <strong>📱 Smartphones &amp; Tablets</strong>
+                        <small>Working or damaged mobile phones and tablets</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 1200</span>
+                </div>
 
-        <tr>
-            <td>Cables, Chargers, & Accessories</td>
-            <td>₹ 150</td>
-        </tr>
+                <div class="gc-price-row">
+                    <div>
+                        <strong>💻 Laptops &amp; Computers</strong>
+                        <small>Laptops, desktops, and CPU units</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 2500</span>
+                </div>
 
-        <tr>
-            <td>Other</td>
-            <td>₹ 300</td>
-        </tr>
-    </table>
+                <div class="gc-price-row">
+                    <div>
+                        <strong>📺 TVs &amp; Monitors</strong>
+                        <small>LED, LCD, and CRT displays</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 1800</span>
+                </div>
 
-    <div class="note">
-        * Prices may vary depending on the condition and quality of the item.
-    </div>
+                <div class="gc-price-row">
+                    <div>
+                        <strong>🧺 Small Appliances (Microwave, etc.)</strong>
+                        <small>Mixers, microwaves, irons, and kitchen gadgets</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 700</span>
+                </div>
 
-    <a href="indexx.php" class="btn-back">⬅ Back</a>
+                <div class="gc-price-row">
+                    <div>
+                        <strong>🔌 Cables, Chargers, &amp; Accessories</strong>
+                        <small>Adapters, wires, keyboards, and power banks</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 150</span>
+                </div>
 
-</div>
+                <div class="gc-price-row">
+                    <div>
+                        <strong>📦 Other</strong>
+                        <small>Routers, speakers, and miscellaneous electronics</small>
+                    </div>
+                    <span class="gc-price-badge">₹ 300</span>
+                </div>
+
+                <div class="gc-price-note">
+                    * Prices may vary depending on the condition and quality of the item.
+                </div>
+            </div>
+
+            <div class="gc-btn-group stack-mobile" style="justify-content:center;margin-top:22px;">
+                <a href="pickup.php" class="gc-btn gc-btn-amber">🚛 Schedule a Pickup</a>
+                <a href="track_rider_map.php" class="gc-btn gc-btn-soft">📍 Track Live Rider</a>
+                <a href="indexx.php" class="gc-btn gc-btn-outline">← Back to Home</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="gc-footer">
+        <div class="gc-container gc-footer-inner">
+            <span>♻ <strong>GreenCycle</strong> E-Waste Management · Nagpur Society Desk</span>
+            <span>Mon–Fri: 9 AM–6 PM · Sat: 9 AM–2 PM · <a href="tel:+919322741210">+91 9322741210</a></span>
+        </div>
+    </footer>
+
+    <nav class="gc-bottom-nav" aria-label="Mobile quick navigation">
+        <a href="indexx.php" class="gc-bottom-link"><span class="gc-b-icon">🏠</span>Home</a>
+        <a href="pricing.php" class="gc-bottom-link active"><span class="gc-b-icon">₹</span>Rates</a>
+        <a href="pickup.php" class="gc-bottom-link book"><span class="gc-b-icon">🚛</span>Book</a>
+        <a href="track_rider_map.php" class="gc-bottom-link"><span class="gc-b-icon">📍</span>Track</a>
+        <a href="contact.php" class="gc-bottom-link"><span class="gc-b-icon">☎</span>Help</a>
+    </nav>
 
 </body>
 </html>
